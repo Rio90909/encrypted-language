@@ -1,0 +1,96 @@
+<resources>
+    <string name="app_name">CipherLoom</string>
+    <string name="app_tagline">AES-256-GCM Encrypted Multi-Code Translator</string>
+
+    <!-- Navigation -->
+    <string name="nav_encrypt">Encrypt</string>
+    <string name="nav_decrypt">Decrypt</string>
+    <string name="nav_web_portal">Web Portal</string>
+
+    <!-- Encrypt Screen -->
+    <string name="encrypt_hero_badge">AES-256-GCM · ZERO-KNOWLEDGE</string>
+    <string name="encrypt_hero_title">Speak in Secret Codes</string>
+    <string name="encrypt_hero_subtitle">Encrypt any message and weave it into 6 unreadable code languages — readable only in CipherLoom or the Web Decoder.</string>
+    <string name="input_message_label">Your Secret Message</string>
+    <string name="input_message_placeholder">Type anything, e.g. Hello, how are you?</string>
+    <string name="sample_message_text">Hello, how are you?</string>
+    <string name="try_sample_action">Try Sample</string>
+    <string name="clear_action">Clear</string>
+    <string name="security_mode_title">Encryption Lock</string>
+    <string name="security_mode_app_key">App Vault Key</string>
+    <string name="security_mode_app_key_desc">Unlocks in any CipherLoom app or Web Portal</string>
+    <string name="security_mode_passphrase">Custom Passphrase</string>
+    <string name="security_mode_passphrase_desc">Only someone with your secret key can read it</string>
+    <string name="passphrase_label">Secret Passphrase</string>
+    <string name="passphrase_placeholder">Enter a secret key to lock this message…</string>
+    <string name="toggle_passphrase_visibility">Toggle passphrase visibility</string>
+    <string name="encrypt_cta">Encrypt &amp; Translate</string>
+    <string name="re_encrypt_cta">Generate New Cipher</string>
+    <string name="all_languages_header">Encrypted Code Languages</string>
+    <string name="select_languages_hint">Tap any code card to copy, share, or test in Decrypt</string>
+    <string name="copy_action">Copy</string>
+    <string name="copied_snackbar">Copied %1$s code to clipboard</string>
+    <string name="share_action">Share</string>
+    <string name="test_in_decrypt_action">Test Unlock</string>
+    <string name="test_in_web_action">Open in Web</string>
+    <string name="share_chooser_title">Share Encrypted Code</string>
+    <string name="empty_encrypt_title">Ready to Encrypt</string>
+    <string name="empty_encrypt_subtitle">Enter a message above to lock it with AES-256-GCM and generate Morse, Binary, Hex, Base64, Emoji, and Runic code outputs simultaneously.</string>
+    <string name="passphrase_required_error">Enter a custom passphrase or switch to App Vault Key.</string>
+    <string name="char_count_label">%1$d chars</string>
+    <string name="encrypted_bytes_badge">%1$d encrypted bytes</string>
+
+    <!-- Code Languages -->
+    <string name="lang_morse_name">Morse Cipher</string>
+    <string name="lang_morse_desc">Encrypted telegraph dots &amp; dashes</string>
+    <string name="lang_binary_name">Binary Stream</string>
+    <string name="lang_binary_desc">8-bit encrypted machine bits</string>
+    <string name="lang_hex_name">Hex Matrix</string>
+    <string name="lang_hex_desc">Cryptographic hexadecimal blocks</string>
+    <string name="lang_base64_name">Vault Token</string>
+    <string name="lang_base64_desc">Compact Base64 encrypted envelope</string>
+    <string name="lang_emoji_name">Emoji Cipher</string>
+    <string name="lang_emoji_desc">256-symbol encrypted glyph stream</string>
+    <string name="lang_runic_name">Runic Script</string>
+    <string name="lang_runic_desc">Elder Futhark encrypted nibbles</string>
+
+    <!-- Decrypt Screen -->
+    <string name="decrypt_title">Decrypt Secret Code</string>
+    <string name="decrypt_subtitle">Paste any CipherLoom code below. Language format is auto-detected instantly.</string>
+    <string name="decrypt_input_label">Encrypted Code Input</string>
+    <string name="decrypt_input_placeholder">Paste Morse, Binary, Hex, Vault Token, Emoji, or Runic code…</string>
+    <string name="paste_action">Paste</string>
+    <string name="detected_language_badge">Detected: %1$s</string>
+    <string name="unknown_language_badge">Format not recognized yet</string>
+    <string name="decrypt_passphrase_label">Custom Passphrase (if locked)</string>
+    <string name="decrypt_passphrase_placeholder">Leave blank for App Vault Key</string>
+    <string name="decrypt_cta">Unlock Message</string>
+    <string name="decrypted_result_header">Decrypted Message</string>
+    <string name="decrypted_verified_badge">AES-GCM AUTHENTICATED</string>
+    <string name="decrypt_copy_plaintext">Copy Message</string>
+    <string name="plaintext_copied_snackbar">Decrypted message copied</string>
+    <string name="decrypt_empty_title">Paste a Cipher to Unlock</string>
+    <string name="decrypt_empty_subtitle">CipherLoom automatically detects all 6 encrypted code languages and verifies message integrity before revealing the text.</string>
+    <string name="decrypt_error_invalid_format">Could not parse this code format. Make sure you copied the full encrypted string.</string>
+    <string name="decrypt_error_wrong_key">Decryption failed. Wrong passphrase or tampered ciphertext.</string>
+
+    <!-- Web Portal Screen -->
+    <string name="web_portal_title">Encrypted Web Decoder</string>
+    <string name="web_portal_subtitle">Recipients can paste your secret code into this zero-server Web Crypto decoder to read your message in any browser.</string>
+    <string name="web_portal_share_html">Export Web Decoder (.html)</string>
+    <string name="web_portal_send_latest">Load Latest Code</string>
+    <string name="web_portal_badge">LIVE WEB CRYPTO ENGINE</string>
+    <string name="web_portal_share_chooser">Share CipherLoom Web Decoder</string>
+    <string name="web_portal_exported_snackbar">Ready to share offline Web Decoder HTML</string>
+    <string name="web_portal_how_it_works">Self-contained HTML5 + Web Crypto (AES-256-GCM). Works completely offline with zero servers or tracking.</string>
+
+    <!-- Accessibility & Theme -->
+    <string name="cd_hero_banner">Abstract cryptographic wave artwork</string>
+    <string name="cd_toggle_theme">Switch light or dark theme</string>
+    <string name="cd_lock_icon">Encryption lock status</string>
+    <string name="cd_copy_code">Copy %1$s code</string>
+    <string name="cd_share_code">Share %1$s code</string>
+    <string name="cd_clear_input">Clear text input</string>
+    <string name="cd_paste_clipboard">Paste from clipboard</string>
+    <string name="cd_web_export">Export standalone HTML web decoder</string>
+</resources>

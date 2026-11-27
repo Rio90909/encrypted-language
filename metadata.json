@@ -1,0 +1,6 @@
+{
+  "name": "CipherLoom",
+  "description": "Encrypt any message with AES-256-GCM and translate it into multiple secret code languages with a companion web decoder.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
