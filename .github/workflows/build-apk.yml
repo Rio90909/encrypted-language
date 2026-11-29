@@ -1,95 +1,31 @@
 name: Build APK
 
-# TEST BUILD — builds the CipherLoom debug APK in the cloud, no PC needed.
-# This version needs NO keys: if the GOOGLE_SERVICES_JSON secret is absent,
-# a dummy Firebase config is used so the build still succeeds.
-# That test APK will open and show the app, but Firebase features and the
-# Gemini AI will NOT work in it — add the real secrets later for a full build.
-#
-# Run it from the repo's Actions tab on your phone (Run workflow),
-# then download the "app-debug-apk" artifact and install the .apk.
-#
-# Secrets (repo → Settings → Secrets and variables → Actions) — all optional
-# for this test build, needed later for the full build:
-#   GOOGLE_SERVICES_JSON — the Firebase config file for this app.
-#     Paste the whole contents of google-services.json as the secret value.
-#   GEMINI_API_KEY — the app's Gemini key (never in chat, Secrets only).
-#
-# Notes: the repo has no gradlew script, so this uses Gradle 9.3.1 directly
-# (the version pinned in gradle/wrapper/gradle-wrapper.properties).
-# AGP 9.1.1 needs JDK 17. The debug keystore is generated fresh here
-# (the debug signing config points at ${rootDir}/debug.keystore).
-
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [ main ]
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Check out code
+        uses: actions/checkout@v4
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
+          distribution: temurin
           java-version: '17'
-          distribution: 'temurin'
 
       - name: Set up Gradle 9.3.1
         uses: gradle/actions/setup-gradle@v3
         with:
           gradle-version: '9.3.1'
 
-      - name: Write google-services.json
-        run: |
-          if [ -n "${{ secrets.GOOGLE_SERVICES_JSON }}" ]; then
-            printf '%s' "${{ secrets.GOOGLE_SERVICES_JSON }}" > app/google-services.json
-            echo "Using the real google-services.json from Secrets."
-          else
-            cat > app/google-services.json <<'EOF'
-            {
-              "project_info": {
-                "project_number": "000000000000",
-                "project_id": "cipherloom-test",
-                "storage_bucket": "cipherloom-test.appspot.com"
-              },
-              "client": [
-                {
-                  "client_info": {
-                    "mobilesdk_app_id": "1:000000000000:android:0000000000000000",
-                    "android_client_info": {
-                      "package_name": "com.aistudio.cipherloom.qxvnrk"
-                    }
-                  },
-                  "oauth_client": [],
-                  "api_key": [
-                    {
-                      "current_key": "AIzaDummyKeyForTestBuild000000000000000"
-                    }
-                  ],
-                  "services": {
-                    "appinvite_service": {
-                      "other_platform_oauth_client": []
-                    }
-                  }
-                }
-              ],
-              "configuration_version": "1"
-            }
-            EOF
-            echo "No GOOGLE_SERVICES_JSON secret — using a dummy config for this TEST build. Firebase features will not work in this APK."
-          fi
-
-      - name: Write local.properties
-        run: |
-          if [ -n "${{ secrets.GEMINI_API_KEY }}" ]; then
-            printf 'GEMINI_API_KEY=%s\n' "${{ secrets.GEMINI_API_KEY }}" > local.properties
-          else
-            echo "No GEMINI_API_KEY secret — the app will still build, but its AI features will not work."
-          fi
-
+      # No google-services.json step: the app is fully offline and the
+      # google-services plugin is set to WARN, so the build does not need
+      # the file. No GEMINI_API_KEY step either: no code reads any secret.
       - name: Make debug keystore
         run: keytool -genkeypair -v -keystore debug.keystore -alias androiddebugkey -storepass android -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
 
